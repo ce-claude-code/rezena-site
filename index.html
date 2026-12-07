@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R.E. ZENA | Case ristrutturate a Genova</title>
+<meta name="description" content="Case ristrutturate a Genova, personalizzabili da chi compra sulla carta.">
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="wide">
+<img class="logo" src="/assets/logo.svg" alt="R.E. ZENA">
+<h1>Case ristrutturate a Genova</h1>
+<p class="sub">Personalizzabili da chi compra sulla carta.</p>
+
+<h2>In vendita</h2>
+<div class="cards" id="cards"></div>
+<p class="note">Le immagini sono render di progetto; arredi e cucina sono a titolo illustrativo.</p>
+
+<h2>Contatti</h2>
+<div class="contact">
+  <p>WhatsApp: <a id="wa" href="#"></a></p>
+  <p>Email: <a id="mail" href="#"></a></p>
+</div>
+
+<footer>R.E. ZENA srl · Sede legale Via Innocenzo Frugoni 5/B, 16121 Genova · Registro Imprese di Genova, C.F. e P.IVA 03050030992 · REA GE-529556 · Capitale sociale € 10.000 i.v. · PEC rezenasrl@pec.it</footer>
+</main>
+<div class="viewer" id="viewer" hidden><img alt=""><span>Chiudi</span></div>
+<script src="/assets/properties.js"></script>
+<script>
+{
+  const R = window.REZE, esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let html = '';
+  for (const [key, P] of Object.entries(R.properties)) {
+    if (!P.listed) continue;
+    for (const [u, U] of Object.entries(P.units)) {
+      const link = '/' + key + '/#' + u + '-web';
+      html += '<div class="card"><figure><button class="zoom" type="button" data-src="/' + esc(U.image) + '" aria-label="Ingrandisci l\'immagine"><img src="/' + esc(U.image) + '" alt="" loading="lazy"></button><figcaption>Rendering di progetto</figcaption></figure>' +
+        '<a class="body" href="' + link + '"><p class="where">' + esc(P.name + ', ' + P.area) + '</p><p class="what">' + esc(U.card) + '</p><span class="go">Visite e informazioni</span></a></div>';
+    }
+  }
+  document.getElementById('cards').innerHTML = html;
+  // tap a picture to see it whole, full screen; tap again to close
+  const v = document.getElementById('viewer'), vi = v.querySelector('img');
+  document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => { vi.src = b.dataset.src; v.hidden = false; }));
+  v.addEventListener('click', () => { v.hidden = true; vi.src = ''; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') v.click(); });
+  const wa = document.getElementById('wa'); wa.textContent = R.phoneShown; wa.href = 'https://wa.me/' + R.phone;
+  const mail = document.getElementById('mail'); mail.textContent = R.email; mail.href = 'mailto:' + R.email;
+}
+</script>
+</body>
+</html>

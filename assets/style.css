@@ -1,0 +1,46 @@
+/* R.E. ZENA site styles. Brand look and feel to be refined with the look and feel guidelines. */
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+:root{--bg:#f6f2ea;--ink:#282a28;--soft:#6b6d69;--card:#fff;--line:#e3ddd1;--brand:#A9644E;--acc:#5f7f69;--acc-ink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+.logo{display:block;width:150px;height:auto}
+main{max-width:520px;margin:0 auto;padding:24px 20px 48px}
+main.wide{max-width:760px}
+h1{font-size:clamp(28px,7.5vw,40px);line-height:1.08;margin:22px 0 6px;font-weight:600;text-wrap:balance}
+h2{font-size:20px;font-weight:600;margin:34px 0 12px}
+.sub{color:var(--soft);margin:0 0 26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:14px;font:600 17px Poppins,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--acc);margin-bottom:12px}
+.primary{background:var(--acc);color:var(--acc-ink)}
+.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,.slot:focus-visible,.card:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+[hidden]{display:none!important}
+.back{background:none;border:0;color:var(--soft);font:500 15px Poppins,system-ui,sans-serif;padding:10px 0;cursor:pointer;min-height:44px}
+.day{margin:18px 0 8px;font-weight:600;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slot{min-height:54px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 17px Poppins,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+.slot:hover{border-color:var(--acc)}
+.empty{color:var(--soft);font-size:15px}
+.fine{font-size:13px;color:var(--soft);margin-top:28px;line-height:1.5}
+/* home */
+.cards{display:grid;grid-template-columns:1fr;gap:22px;max-width:600px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none}
+.card figure{margin:0;position:relative}
+.card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.card .body{display:block;text-decoration:none}
+.viewer{position:fixed;inset:0;z-index:10;background:#111;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer span{position:absolute;top:12px;right:16px;color:#fff;font-size:15px}
+@media (max-width:560px){.cards{margin:0 -20px}.card{border-radius:0;border-left:0;border-right:0}}
+.card figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:99px;color:var(--soft)}
+.card .body{padding:14px 16px 16px}
+.card .where{font-weight:600;font-size:17px;margin:0}
+.card .what{margin:2px 0 10px;color:var(--soft)}
+.card .go{font-weight:600;color:var(--brand)}
+.contact p{margin:4px 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:14px;font-size:13px;color:var(--soft)}

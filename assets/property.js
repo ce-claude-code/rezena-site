@@ -1,0 +1,52 @@
+// Property page: two choices (visit or WhatsApp), then the next visit slots.
+// The link ending sets unit and source, e.g. /viazara/#piccolo-fb -> "Rif. PZ-FB" in the WhatsApp message.
+{
+  const R = window.REZE;
+  const key = document.body.dataset.property;
+  const P = R.properties[key];
+  const parts = (location.hash || '').replace('#', '').toLowerCase().split('-');
+  const unit = P.units[parts[0]] || null;
+  const src = R.sources[parts[1]] || 'XX';
+  const ref = 'Rif. ' + (unit ? unit.code : P.code) + '-' + src;
+  const what = P.name + (unit ? ' (' + unit.label + ')' : '');
+  const $ = id => document.getElementById(id);
+
+  document.title = 'Visita ' + P.name + ' | R.E. ZENA';
+  $('title').textContent = P.name + ', ' + P.area;
+  $('unit').textContent = (unit ? unit.facts + '. ' : '') + P.visits.text;
+  if (unit) document.documentElement.style.setProperty('--acc', unit.accent);
+  $('phone').textContent = R.phoneShown;
+
+  const wa = t => 'https://wa.me/' + R.phone + '?text=' + encodeURIComponent(t);
+  $('waBtn').href = wa('Buongiorno, vorrei informazioni su ' + what + '. ' + ref);
+
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const fmt = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function upcoming() {
+    // the next date for each visit weekday that still has bookable slots
+    const V = P.visits, now = new Date(), limit = now.getTime() + V.minNoticeHours * 3600e3, out = [], found = {};
+    const want = Object.keys(V.slots).length;
+    for (let i = 0; i < 21 && Object.keys(found).length < want; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const times = V.slots[d.getDay()];
+      if (!times || found[d.getDay()] || V.blocked.includes(ymd(d))) continue;
+      const ok = times.filter(t => { const [h, m] = t.split(':').map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime() > limit; });
+      if (!ok.length) continue;
+      found[d.getDay()] = 1; out.push({ d, times: ok });
+    }
+    return out.sort((a, b) => a.d - b.d);
+  }
+  function render() {
+    const list = upcoming();
+    $('days').innerHTML = list.length ? list.map(({ d, times }) => {
+      const day = fmt.format(d);
+      return '<div class="day">' + esc(day.charAt(0).toUpperCase() + day.slice(1)) + '</div><div class="grid">' +
+        times.map(t => '<a class="slot" href="' + esc(wa('Buongiorno, vorrei prenotare la visita di ' + what + ' per ' + day + ' alle ' + t + '. ' + ref)) + '">' + esc(t) + '</a>').join('') + '</div>';
+    }).join('') : '<p class="empty">Nessun orario disponibile in questo momento: scriveteci su WhatsApp.</p>';
+  }
+  $('bookBtn').addEventListener('click', () => { render(); $('step1').hidden = true; $('step2').hidden = false; window.scrollTo(0, 0); });
+  $('backBtn').addEventListener('click', () => { $('step2').hidden = true; $('step1').hidden = false; });
+}
