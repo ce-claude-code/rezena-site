@@ -21,6 +21,7 @@ window.REZE = {
       },
       units: {
         piccolo: {
+          slug: '86mq',             // public name used in links: rezena.it/viazara/?86mq-ig
           code: 'PZ', accent: '#5f7f69',
           label: 'appartamento piccolo, 86 mq',
           card: 'Appartamento di 86 mq, 2 camere',
@@ -28,6 +29,7 @@ window.REZE = {
           image: 'img/viazara-piccolo.jpg'
         },
         grande: {
+          slug: '141mq',
           code: 'GZ', accent: '#1e2d48',
           label: 'appartamento grande, 141 mq',
           card: 'Appartamento di 141 mq',

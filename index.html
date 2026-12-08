@@ -35,7 +35,7 @@
   for (const [key, P] of Object.entries(R.properties)) {
     if (!P.listed) continue;
     for (const [u, U] of Object.entries(P.units)) {
-      const link = '/' + key + '/#' + u + '-web';
+      const link = '/' + key + '/?' + (U.slug || u) + '-web';
       html += '<div class="card"><figure><button class="zoom" type="button" data-src="/' + esc(U.image) + '" aria-label="Ingrandisci l\'immagine"><img src="/' + esc(U.image) + '" alt="" loading="lazy"></button><figcaption>Rendering di progetto</figcaption></figure>' +
         '<a class="body" href="' + link + '"><p class="where">' + esc(P.name + ', ' + P.area) + '</p><p class="what">' + esc(U.card) + '</p><span class="go">Visite e informazioni</span></a></div>';
     }

@@ -7,8 +7,9 @@ buyer data, no files from the mapping repository.
 ## Structure
 - `index.html`: home page. Lists every property marked `listed: true`.
 - `viazara/index.html`: visit page for Via Zara 19. Link endings choose unit and source,
-  e.g. `rezena.it/viazara#piccolo-fb` gives the WhatsApp reference "Rif. PZ-FB".
-  Units: piccolo, grande. Sources: fb, ig, wa, yt, im, web.
+  e.g. `rezena.it/viazara/?86mq-ig` gives the WhatsApp reference "Rif. PZ-IG".
+  Units by public name: 86mq, 141mq (the internal names piccolo and grande still work for links already published).
+  Sources: fb, ig, wa, yt, im, web. Use "?" in new links: Instagram breaks "#" (404.html repairs such links).
 - `assets/properties.js`: the facts for every property (the only file to edit for most changes).
 - `assets/property.js`, `assets/style.css`: shared page logic and look.
 - `CNAME`: tells GitHub the site answers at rezena.it.
