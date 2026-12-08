@@ -15,7 +15,8 @@
   var k = p.indexOf('#');
   if (k > 0) {
     var path = p.slice(0, k).replace(/\/?$/, '/');
-    location.replace(path + '?' + p.slice(k + 1));
+    // location.origin keeps the visitor on this site whatever the link contains
+    location.replace(location.origin + path + '?' + p.slice(k + 1));
   }
 })();
 </script>

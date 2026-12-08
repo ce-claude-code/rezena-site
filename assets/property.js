@@ -1,12 +1,13 @@
 // Property page: two choices (visit or WhatsApp), then the next visit slots.
-// The link ending sets unit and source, e.g. /viazara/#piccolo-fb -> "Rif. PZ-FB" in the WhatsApp message.
+// The link ending sets unit and source, e.g. /viazara/?86mq-ig -> "Rif. PZ-IG" in the WhatsApp message.
 {
   const R = window.REZE;
   const key = document.body.dataset.property;
   const P = R.properties[key];
   // unit and source come from the link ending, written either #piccolo-ig or ?piccolo-ig (Instagram breaks # in bio links)
   const parts = decodeURIComponent(location.hash || location.search || '').replace(/^[#?]/, '').toLowerCase().split('-');
-  const unit = P.units[parts[0]] || null;
+  // a unit can be named by its public slug (86mq) or its internal key (piccolo, kept for links already published)
+  const unit = P.units[parts[0]] || Object.values(P.units).find(x => x.slug === parts[0]) || null;
   const src = R.sources[parts[1]] || 'XX';
   const ref = 'Rif. ' + (unit ? unit.code : P.code) + '-' + src;
   const what = P.name + (unit ? ' (' + unit.label + ')' : '');
