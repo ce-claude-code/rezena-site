@@ -10,6 +10,8 @@ buyer data, no files from the mapping repository.
   e.g. `rezena.it/viazara/?86mq-ig` gives the WhatsApp reference "Rif. PZ-IG".
   Units by public name: 86mq, 141mq (the internal names piccolo and grande still work for links already published).
   Sources: fb, ig, wa, yt, im, web. Use "?" in new links: Instagram breaks "#" (404.html repairs such links).
+  Optional third part, a creative code saying which ad or post the visitor came from (letters and digits, max 6),
+  e.g. g1, g2, p1, p2: `rezena.it/viazara/?86mq-fb-p2` gives "Rif. PZ-FB-P2".
 - `assets/properties.js`: the facts for every property (the only file to edit for most changes).
 - `assets/property.js`, `assets/style.css`: shared page logic and look.
 - `CNAME`: tells GitHub the site answers at rezena.it.

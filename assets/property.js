@@ -1,16 +1,18 @@
 // Property page: two choices (visit or WhatsApp), then the next visit slots.
 // The link ending sets unit and source, e.g. /viazara/?86mq-ig -> "Rif. PZ-IG" in the WhatsApp message.
+// An optional third part is a creative code, e.g. /viazara/?86mq-fb-p2 -> "Rif. PZ-FB-P2".
 {
   const R = window.REZE;
   const key = document.body.dataset.property;
   const P = R.properties[key];
   // unit and source come from the link ending, written either #piccolo-ig or ?piccolo-ig (Instagram breaks # in bio links)
-  // only the leading "unit-source" is read, so tracking text added by apps (&fbclid=...) is ignored
-  const parts = ((location.hash || location.search).slice(1).toLowerCase().match(/^[a-z0-9]+(-[a-z0-9]+)?/) || [''])[0].split('-');
+  // only the leading "unit-source" or "unit-source-creative" is read, so tracking text added by apps (&fbclid=...) is ignored
+  const parts = ((location.hash || location.search).slice(1).toLowerCase().match(/^[a-z0-9]+(-[a-z0-9]+){0,2}/) || [''])[0].split('-');
   // a unit can be named by its public slug (86mq) or its internal key (piccolo, kept for links already published)
   const unit = P.units[parts[0]] || Object.values(P.units).find(x => x.slug === parts[0]) || null;
   const src = R.sources[parts[1]] || 'XX';
-  const ref = 'Rif. ' + (unit ? unit.code : P.code) + '-' + src;
+  const creative = (parts[2] || '').slice(0, 6).toUpperCase();
+  const ref = 'Rif. ' + (unit ? unit.code : P.code) + '-' + src + (creative ? '-' + creative : '');
   const what = P.name + (unit ? ' (' + unit.label + ')' : '');
   const $ = id => document.getElementById(id);
 
