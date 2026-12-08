@@ -5,7 +5,8 @@
   const key = document.body.dataset.property;
   const P = R.properties[key];
   // unit and source come from the link ending, written either #piccolo-ig or ?piccolo-ig (Instagram breaks # in bio links)
-  const parts = decodeURIComponent(location.hash || location.search || '').replace(/^[#?]/, '').toLowerCase().split('-');
+  // only the leading "unit-source" is read, so tracking text added by apps (&fbclid=...) is ignored
+  const parts = ((location.hash || location.search).slice(1).toLowerCase().match(/^[a-z0-9]+(-[a-z0-9]+)?/) || [''])[0].split('-');
   // a unit can be named by its public slug (86mq) or its internal key (piccolo, kept for links already published)
   const unit = P.units[parts[0]] || Object.values(P.units).find(x => x.slug === parts[0]) || null;
   const src = R.sources[parts[1]] || 'XX';
