@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R.E. ZENA</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<script>
+// Some apps (Instagram) turn "#" in a link into "%23", so /viazara#piccolo-ig arrives as /viazara%23piccolo-ig.
+// Rebuild the intended address and go there; anything else shows the message below.
+(function () {
+  var p = location.pathname;
+  for (var i = 0; i < 3 && /%[0-9a-f]{2}/i.test(p); i++) { try { p = decodeURIComponent(p); } catch (e) { break; } }
+  var k = p.indexOf('#');
+  if (k > 0) {
+    var path = p.slice(0, k).replace(/\/?$/, '/');
+    location.replace(path + '?' + p.slice(k + 1));
+  }
+})();
+</script>
+</head>
+<body>
+<main>
+<a href="/"><img class="logo" src="/assets/logo.svg" alt="R.E. ZENA"></a>
+<h1>Pagina non trovata</h1>
+<p class="sub">Il link potrebbe essere incompleto.</p>
+<a class="btn primary" href="/">Vai alle case in vendita</a>
+</main>
+</body>
+</html>

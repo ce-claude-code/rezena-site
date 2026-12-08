@@ -4,7 +4,8 @@
   const R = window.REZE;
   const key = document.body.dataset.property;
   const P = R.properties[key];
-  const parts = (location.hash || '').replace('#', '').toLowerCase().split('-');
+  // unit and source come from the link ending, written either #piccolo-ig or ?piccolo-ig (Instagram breaks # in bio links)
+  const parts = decodeURIComponent(location.hash || location.search || '').replace(/^[#?]/, '').toLowerCase().split('-');
   const unit = P.units[parts[0]] || null;
   const src = R.sources[parts[1]] || 'XX';
   const ref = 'Rif. ' + (unit ? unit.code : P.code) + '-' + src;
