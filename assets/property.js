@@ -38,7 +38,8 @@
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
       const times = V.slots[d.getDay()];
       if (!times || found[d.getDay()] || V.blocked.includes(ymd(d))) continue;
-      const ok = times.filter(t => { const [h, m] = t.split(':').map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime() > limit; });
+      const taken = V.booked || [];
+      const ok = times.filter(t => { const [h, m] = t.split(':').map(Number); return !taken.includes(ymd(d) + ' ' + t) && new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime() > limit; });
       if (!ok.length) continue;
       found[d.getDay()] = 1; out.push({ d, times: ok });
     }

@@ -14,9 +14,10 @@ window.REZE = {
       listed: true,
       code: 'Z',                    // reference code when no unit is given
       visits: {
-        text: 'Visite solo il mercoledì 14-15 e il sabato 9-12. Posti limitati.',
-        slots: { 3: ['14:00', '14:30'], 6: ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30'] }, // 3 = Wednesday, 6 = Saturday
+        text: 'Visite solo il mercoledì 14-16 e il sabato 10-12. Posti limitati.',
+        slots: { 3: ['14:00', '14:20', '14:40', '15:00', '15:20', '15:40'], 6: ['10:00', '10:20', '10:40', '11:00', '11:20', '11:40'] }, // 3 = Wednesday, 6 = Saturday; 20-minute visits
         blocked: [],                // dates with no visits, 'YYYY-MM-DD'
+        booked: [],                 // slots already taken, 'YYYY-MM-DD HH:MM', e.g. '2026-12-16 14:20': hidden on the page
         minNoticeHours: 12
       },
       units: {
