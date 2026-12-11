@@ -1,0 +1,5 @@
+# Visits already booked, and days with no visits. One per line:
+#   2026-12-16 14:20   hides that slot
+#   2026-12-12         hides the whole day
+# Lines starting with # are ignored. Old dates can stay; they no longer show anyway.
+2026-12-12

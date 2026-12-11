@@ -37,8 +37,8 @@
     for (let i = 0; i < 21 && Object.keys(found).length < want; i++) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
       const times = V.slots[d.getDay()];
-      if (!times || found[d.getDay()] || V.blocked.includes(ymd(d))) continue;
-      const taken = V.booked || [];
+      if (!times || found[d.getDay()] || V.blocked.includes(ymd(d)) || extra.includes(ymd(d))) continue;
+      const taken = (V.booked || []).concat(extra);
       const ok = times.filter(t => { const [h, m] = t.split(':').map(Number); return !taken.includes(ymd(d) + ' ' + t) && new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime() > limit; });
       if (!ok.length) continue;
       found[d.getDay()] = 1; out.push({ d, times: ok });
@@ -53,6 +53,13 @@
         times.map(t => '<a class="slot" href="' + esc(wa('Buongiorno, vorrei prenotare la visita di ' + what + ' per ' + day + ' alle ' + t + '. ' + ref)) + '">' + esc(t) + '</a>').join('') + '</div>';
     }).join('') : '<p class="empty">Nessun orario disponibile in questo momento: scriveteci su WhatsApp.</p>';
   }
-  $('bookBtn').addEventListener('click', () => { render(); $('step1').hidden = true; $('step2').hidden = false; window.scrollTo(0, 0); });
+  // taken slots and closed days also come from /assets/booked.txt, one per line ('2026-12-16 14:20' or '2026-12-12'),
+  // so they can be updated from a phone on github.com without touching the code; if the file can't be read, the page still works
+  let extra = [];
+  const loadBooked = () => fetch('/assets/booked.txt?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.text() : '')
+    .then(t => { extra = t.split(/\r?\n/).map(x => x.trim()).filter(x => /^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(x)); })
+    .catch(() => {});
+  $('bookBtn').addEventListener('click', () => { loadBooked().then(render); $('step1').hidden = true; $('step2').hidden = false; window.scrollTo(0, 0); });
   $('backBtn').addEventListener('click', () => { $('step2').hidden = true; $('step1').hidden = false; });
 }
