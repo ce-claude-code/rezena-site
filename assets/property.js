@@ -14,6 +14,11 @@
   const creative = (parts[2] || '').slice(0, 6).toUpperCase();
   const ref = 'Rif. ' + (unit ? unit.code : P.code) + '-' + src + (creative ? '-' + creative : '');
   const what = P.name + (unit ? ' (' + unit.label + ')' : '');
+  // anonymous counts (GoatCounter, no cookies, no personal data): page opened, booking button, WhatsApp button, slot tapped,
+  // each labelled with the reference code of the link, e.g. 'slot PZ-FB-E3'; if the counter is blocked or slow, the page works as before
+  const tag = ref.replace('Rif. ', '');
+  const gc = ev => { let n = 0; const go = () => { const g = window.goatcounter; if (g && g.count) { try { g.count(ev ? { path: ev + ' ' + tag, title: tag, event: true } : { path: location.pathname + '?' + tag, title: tag }); } catch (e) {} } else if (n++ < 20) setTimeout(go, 250); }; go(); };
+  gc('');
   const $ = id => document.getElementById(id);
 
   document.title = 'Visita ' + P.name + ' | R.E. ZENA';
@@ -60,6 +65,8 @@
     .then(r => r.ok ? r.text() : '')
     .then(t => { extra = t.split(/\r?\n/).map(x => x.trim()).filter(x => /^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(x)); })
     .catch(() => {});
-  $('bookBtn').addEventListener('click', () => { loadBooked().then(render); $('step1').hidden = true; $('step2').hidden = false; window.scrollTo(0, 0); });
+  $('waBtn').addEventListener('click', () => gc('whatsapp'));
+  $('days').addEventListener('click', e => { if (e.target.closest('a.slot')) gc('slot'); });
+  $('bookBtn').addEventListener('click', () => { gc('book'); loadBooked().then(render); $('step1').hidden = true; $('step2').hidden = false; window.scrollTo(0, 0); });
   $('backBtn').addEventListener('click', () => { $('step2').hidden = true; $('step1').hidden = false; });
 }
