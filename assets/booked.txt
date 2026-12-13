@@ -1,5 +1,10 @@
-# Visits already booked, and days with no visits. One per line:
-#   2026-12-16 14:20   hides that slot
-#   2026-12-12         hides the whole day
-# Lines starting with # are ignored. Old dates can stay; they no longer show anyway.
+# Visits already booked, and days with no visits. One per line, date as YYYY-MM-DD, time as HH:MM (14:00, not 14).
+#   zara 2026-12-16 14:20      booked at Via Zara: hides that slot on Via Zara,
+#                              and that slot plus 14:00 and 14:40 on the other properties (Fabrizio is busy)
+#   semeria 2026-12-16 14:20   the same, booked at Via Semeria
+#   2026-12-16 14:20           quick entry, property not given: hides that slot plus 14:00 and 14:40 everywhere
+#   zara 2026-12-19            Via Zara closed that day (Via Semeria still open)
+#   2026-12-19                 every property closed that day
+# Property names: zara, semeria. Lines starting with # are ignored, and so is any line written another way,
+# so check the format: a mistyped line leaves the slot open. Old dates can stay; they no longer show anyway.
 2026-12-12

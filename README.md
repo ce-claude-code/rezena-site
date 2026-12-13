@@ -12,15 +12,40 @@ buyer data, no files from the mapping repository.
   Sources: fb, ig, wa, yt, im, web. Use "?" in new links: Instagram breaks "#" (404.html repairs such links).
   Optional third part, a creative code saying which ad or post the visitor came from (letters and digits, max 6),
   e.g. g1, g2, p1, p2: `rezena.it/viazara/?86mq-fb-p2` gives "Rif. PZ-FB-P2".
+- `semeria/index.html`: visit page for Via Semeria 27A, same rules. Units: 53mq (Rif. VS), 51mq (Rif. GS),
+  e.g. `rezena.it/semeria/?53mq-fb-e4p` gives "Rif. VS-FB-E4P".
+- `privacy/index.html`: the Privacy page, linked from every footer.
 - `assets/properties.js`: the facts for every property (the only file to edit for most changes).
+- `assets/booked.txt`: visits already booked and days closed, read by every visit page (see below).
 - `assets/property.js`, `assets/style.css`: shared page logic and look.
+- `404.html`: repairs links broken by Instagram, otherwise "page not found".
 - `CNAME`: tells GitHub the site answers at rezena.it.
 
+## Public text
+- Address visitors as "voi" ("Prenotate una visita", "Scriveteci su WhatsApp").
+- No em dashes.
+- Internal unit names (piccolo, grande, verde, giallo) never appear in public text, messages or new links:
+  use the slug (86mq) in links and "appartamento di 86 mq" as the label.
+- A unit with a single price shows it in its facts (rule of 13 December 2026).
+
 ## Adding a property
-1. Add its block to `assets/properties.js` (copy the viazara block).
-2. Add its images to `img/`.
-3. Copy the `viazara` folder under the new name and change `data-property` in its index.html.
-4. Review, then publish.
+1. Add its block to `assets/properties.js`: copy an existing block, give it a new key (the folder name), its own
+   `code` and `short` (the name used in booked.txt), and for each unit a `slug`, a two-letter `code`, an `accent`
+   colour (dark enough for white button text), `label`, `card`, `facts` and `image`.
+2. Add its images to `img/`, named `<property>-<slug>.jpg`: square, 1400 x 1400 pixels, JPEG quality 80.
+3. Copy the `viazara` folder under the new key and change `data-property` in its index.html. Nothing else changes.
+4. The home page lists it on its own (`listed: true`). Add its short name to the header of `assets/booked.txt`.
+5. Review, then publish.
+
+## Booked visits and closed days (`assets/booked.txt`)
+Edit it on github.com from a phone (open the file, pencil icon, Commit changes); the site updates in a minute or two.
+One entry per line:
+- `zara 2026-12-16 14:20`: booked at Via Zara. Via Zara hides that slot; every other property hides it and the slots
+  20 minutes before and after, because Fabrizio accompanies visits at all of them (rule of 12 December 2026).
+- `2026-12-16 14:20`: quick entry with no property: hides the slot and its neighbours everywhere.
+- `semeria 2026-12-19`: that property closed that day. `2026-12-19`: every property closed.
+- Lines starting with `#` are ignored. So is any line written another way (`9:00`, `16/12/2026`, a name added after
+  the time): it leaves the slot open, so write notes on their own `#` line.
 
 ## Set-up (7 December 2026)
 - Hosting: GitHub Pages, publishing from `main`, root folder, custom domain rezena.it (the `CNAME` file), HTTPS enforced.

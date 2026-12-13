@@ -42,9 +42,8 @@
     for (let i = 0; i < 21 && Object.keys(found).length < want; i++) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
       const times = V.slots[d.getDay()];
-      if (!times || found[d.getDay()] || V.blocked.includes(ymd(d)) || extra.includes(ymd(d))) continue;
-      const taken = (V.booked || []).concat(extra);
-      const ok = times.filter(t => { const [h, m] = t.split(':').map(Number); return !taken.includes(ymd(d) + ' ' + t) && new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime() > limit; });
+      if (!times || found[d.getDay()] || V.blocked.includes(ymd(d)) || closed(ymd(d))) continue;
+      const ok = times.filter(t => { const [h, m] = t.split(':').map(Number); return !(V.booked || []).includes(ymd(d) + ' ' + t) && !taken(ymd(d), t) && new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime() > limit; });
       if (!ok.length) continue;
       found[d.getDay()] = 1; out.push({ d, times: ok });
     }
@@ -58,12 +57,28 @@
         times.map(t => '<a class="slot" href="' + esc(wa('Buongiorno, vorrei prenotare la visita di ' + what + ' per ' + day + ' alle ' + t + '. ' + ref)) + '">' + esc(t) + '</a>').join('') + '</div>';
     }).join('') : '<p class="empty">Nessun orario disponibile in questo momento: scriveteci su WhatsApp.</p>';
   }
-  // taken slots and closed days also come from /assets/booked.txt, one per line ('2026-12-16 14:20' or '2026-12-12'),
-  // so they can be updated from a phone on github.com without touching the code; if the file can't be read, the page still works
-  let extra = [];
+  // taken slots and closed days also come from /assets/booked.txt, so they can be updated from a phone on github.com
+  // without touching the code; if the file can't be read, the page still works. One entry per line:
+  //   'zara 2026-12-16 14:20'  booked at that property    '2026-12-16 14:20'  booked, property not given (counts as elsewhere)
+  //   'zara 2026-12-19'        that property closed        '2026-12-19'        every property closed
+  // Fabrizio accompanies visits at every property (rule of 12 December 2026), so a booking at another property, or with
+  // no property, also hides the slots 20 minutes before and after it, leaving time to move between them.
+  // Lines starting with #, and lines in any other form, are ignored.
+  const mine = P.short || key;
+  const known = Object.entries(R.properties).flatMap(([k, x]) => [k, x.short || k]);
+  let entries = [];
+  const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const closed = day => entries.some(e => e.day === day && !e.time && (!e.prop || e.prop === mine || e.prop === key));
+  const taken = (day, t) => entries.some(e => e.day === day && e.time &&
+    (e.prop === mine || e.prop === key ? e.time === t : Math.abs(mins(e.time) - mins(t)) <= 20));
   const loadBooked = () => fetch('/assets/booked.txt?t=' + Date.now(), { cache: 'no-store' })
     .then(r => r.ok ? r.text() : '')
-    .then(t => { extra = t.split(/\r?\n/).map(x => x.trim()).filter(x => /^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(x)); })
+    .then(t => {
+      entries = t.split(/\r?\n/).map(x => x.trim().replace(/\s+/g, ' ').toLowerCase()
+        .match(/^(?:([a-z]+) )?(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?$/))
+        .filter(m => m && (!m[1] || known.includes(m[1])))
+        .map(m => ({ prop: m[1] || null, day: m[2], time: m[3] || null }));
+    })
     .catch(() => {});
   $('waBtn').addEventListener('click', () => gc('whatsapp'));
   $('days').addEventListener('click', e => { if (e.target.closest('a.slot')) gc('slot'); });
