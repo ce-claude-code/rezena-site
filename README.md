@@ -40,12 +40,16 @@ buyer data, no files from the mapping repository.
 ## Booked visits and closed days (`assets/booked.txt`)
 Edit it on github.com from a phone (open the file, pencil icon, Commit changes); the site updates in a minute or two.
 One entry per line:
-- `zara 2026-12-16 14:20`: booked at Via Zara. Via Zara hides that slot; every other property hides it and the slots
+- `zara 2026-12-16 14:20`: booked at Via Zara. Via Zara blocks that slot; every other property blocks it and the slots
   20 minutes before and after, because Fabrizio accompanies visits at all of them (rule of 12 December 2026).
-- `2026-12-16 14:20`: quick entry with no property: hides the slot and its neighbours everywhere.
+  A booking off the 20-minute grid (a 10:30 taken by phone) blocks the slots it overlaps at its own property.
+- `zara 2026-12-19 11:40 closed`: that slot closed at Via Zara only, with no effect on the other properties.
+- `2026-12-16 14:20`: quick entry with no property: blocks the slot and its neighbours everywhere.
 - `semeria 2026-12-19`: that property closed that day. `2026-12-19`: every property closed.
+- Blocked slots stay on the page, greyed out and marked "non disponibile" (decision of 17 December 2026). A date
+  with no free slot left is not shown; the page moves to the next week.
 - Lines starting with `#` are ignored. So is any line written another way (`9:00`, `16/12/2026`, a name added after
-  the time): it leaves the slot open, so write notes on their own `#` line.
+  the time other than `closed`): it leaves the slot open, so write notes on their own `#` line.
 
 ## Set-up (7 December 2026)
 - Hosting: GitHub Pages, publishing from `main`, root folder, custom domain rezena.it (the `CNAME` file), HTTPS enforced.
