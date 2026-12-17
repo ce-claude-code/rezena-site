@@ -3,6 +3,7 @@
 // and create a folder with the property's name holding a copy of viazara/index.html
 // (only the data-property value changes). Set "listed: false" to keep a property off the home page.
 // Unit keys (piccolo, verde...) are internal: everything the public sees uses slug, label, card and facts.
+// caption: the label on the home-page picture; without it the picture is labelled "Rendering di progetto".
 window.REZE = {
   phone: '393500590953',          // WhatsApp, international format without + or spaces
   phoneShown: '+39 350 059 0953',
@@ -36,8 +37,9 @@ window.REZE = {
           code: 'GZ', accent: '#1e2d48',
           label: 'appartamento di 141 mq',
           card: 'Appartamento di 141 mq',
-          facts: '141 mq · consegna aprile 2027',
-          image: 'img/viazara-grande.jpg'
+          facts: '141 mq · 3 camere · 495.000 €', // the house as it is, same offer as immobiliare.it and the visit brochure (17 December 2026)
+          image: 'img/viazara-141mq-arredato.jpg', // real living room, virtually furnished: the brochure cover
+          caption: 'Arredi e cucina a titolo illustrativo'
         }
       },
       offers: []                    // optional offer levels; empty = not shown (decision of 7 December 2026)

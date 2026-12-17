@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>R.E. ZENA | Case ristrutturate a Genova</title>
-<meta name="description" content="Case ristrutturate a Genova, personalizzabili da chi compra sulla carta.">
+<title>R.E. ZENA | Case in vendita a Genova</title>
+<meta name="description" content="Case in vendita a Genova. Visite su prenotazione, con risposta su WhatsApp.">
 <link rel="icon" href="/assets/logo.svg">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <main class="wide">
 <img class="logo" src="/assets/logo.svg" alt="R.E. ZENA">
-<h1>Case ristrutturate a Genova</h1>
-<p class="sub">Personalizzabili da chi compra sulla carta.</p>
+<h1>Case in vendita a Genova</h1>
+<p class="sub">Visite su prenotazione, con risposta su WhatsApp.</p>
 
 <h2>In vendita</h2>
 <div class="cards" id="cards"></div>
@@ -37,7 +37,7 @@
     if (!P.listed) continue;
     for (const [u, U] of Object.entries(P.units)) {
       const link = '/' + key + '/?' + (U.slug || u) + '-web';
-      html += '<div class="card"><figure><button class="zoom" type="button" data-src="/' + esc(U.image) + '" aria-label="Ingrandisci l\'immagine"><img src="/' + esc(U.image) + '" alt="" loading="lazy"></button><figcaption>Rendering di progetto</figcaption></figure>' +
+      html += '<div class="card"><figure><button class="zoom" type="button" data-src="/' + esc(U.image) + '" aria-label="Ingrandisci l\'immagine"><img src="/' + esc(U.image) + '" alt="" loading="lazy"></button><figcaption>' + esc(U.caption || 'Rendering di progetto') + '</figcaption></figure>' +
         '<a class="body" href="' + link + '"><p class="where">' + esc(P.name + ', ' + P.area) + '</p><p class="what">' + esc(U.card) + '</p><span class="go">Visite e informazioni</span></a></div>';
     }
   }
