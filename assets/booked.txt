@@ -21,8 +21,9 @@ zara 2026-12-19 11:40 closed
 zara 2026-12-23 14:00
 # Saturday 26 December: no visits (day after Christmas)
 2026-12-26
-# Wednesday 30 December: closed until Fabrizio confirms; delete the next line to reopen
-2026-12-30
+# Wednesday 30 December: open, Cesare leads the visits (he is in Genova 29 to 31 December)
 # Saturday 2 January and Wednesday 6 January (Epifania): no visits
 2027-01-02
 2027-01-06
+# Saturday 9 January: no visits (Fabrizio away that weekend)
+2027-01-09

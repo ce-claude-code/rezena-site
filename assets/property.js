@@ -29,6 +29,7 @@
 
   const wa = t => 'https://wa.me/' + R.phone + '?text=' + encodeURIComponent(t);
   $('waBtn').href = wa('Buongiorno, vorrei informazioni su ' + what + '. ' + ref);
+  $('waSlots').href = $('waBtn').href; // same message from the slot screen (fix F3, 26 December 2026)
 
   const pad = n => String(n).padStart(2, '0');
   const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -59,7 +60,7 @@
         times.map(({ t, free }) => free
           ? '<a class="slot" href="' + esc(wa('Buongiorno, vorrei prenotare la visita di ' + what + ' per ' + day + ' alle ' + t + '. ' + ref)) + '">' + esc(t) + '</a>'
           : '<span class="slot off" aria-disabled="true">' + esc(t) + '<small>non disponibile</small></span>').join('') + '</div>';
-    }).join('') : '<p class="empty">Nessun orario disponibile in questo momento: scriveteci su WhatsApp.</p>';
+    }).join('') : '<p class="empty">Nessun orario disponibile in questo momento.</p>';
   }
   // taken slots and closed days also come from /assets/booked.txt, so they can be updated from a phone on github.com
   // without touching the code; if the file can't be read, the page still works. One entry per line:
@@ -89,6 +90,7 @@
     })
     .catch(() => {});
   $('waBtn').addEventListener('click', () => gc('whatsapp'));
+  $('waSlots').addEventListener('click', () => gc('whatsapp-orari')); // WhatsApp from the slot screen, counted apart
   $('days').addEventListener('click', e => { if (e.target.closest('a.slot')) gc('slot'); });
   $('bookBtn').addEventListener('click', () => { gc('book'); loadBooked().then(render); $('step1').hidden = true; $('step2').hidden = false; window.scrollTo(0, 0); });
   $('backBtn').addEventListener('click', () => { $('step2').hidden = true; $('step1').hidden = false; });
