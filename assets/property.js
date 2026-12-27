@@ -37,20 +37,20 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function upcoming() {
-    // the next date for each visit weekday that still has bookable slots; on that date the slots already taken stay
-    // visible as "non disponibile" (decision of 17 December 2026), while slots too close to now are left out
-    const V = P.visits, now = new Date(), limit = now.getTime() + V.minNoticeHours * 3600e3, out = [], found = {};
-    const want = Object.keys(V.slots).length;
-    for (let i = 0; i < 21 && Object.keys(found).length < want; i++) {
+    // the next two visit days that still have a bookable slot, whatever their weekday (Cesare, 27 December 2026: e.g. two
+    // Wednesdays when the Saturdays in between are closed); on those days the slots already taken stay visible as
+    // "non disponibile" (decision of 17 December 2026), while slots too close to now are left out
+    const V = P.visits, now = new Date(), limit = now.getTime() + V.minNoticeHours * 3600e3, out = [], DAYS = 2;
+    for (let i = 0; i < 35 && out.length < DAYS; i++) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
       const times = V.slots[d.getDay()];
-      if (!times || found[d.getDay()] || V.blocked.includes(ymd(d)) || closed(ymd(d))) continue;
+      if (!times || V.blocked.includes(ymd(d)) || closed(ymd(d))) continue;
       const shown = times.filter(t => { const [h, m] = t.split(':').map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime() > limit; })
         .map(t => ({ t, free: !(V.booked || []).includes(ymd(d) + ' ' + t) && !taken(ymd(d), t) }));
       if (!shown.some(x => x.free)) continue;
-      found[d.getDay()] = 1; out.push({ d, times: shown });
+      out.push({ d, times: shown });
     }
-    return out.sort((a, b) => a.d - b.d);
+    return out;
   }
   function render() {
     const list = upcoming();
